@@ -7,10 +7,34 @@ use std::collections::HashMap;
 pub fn analyze_repo(repo_path: &str) -> Result<GitStats> {
     let repo = Repository::open(repo_path)
         .with_context(|| format!("无法打开仓库: {}", repo_path))?;
-
     let mut revwalk = repo.revwalk()?;
-    revwalk.push_head()?;
 
+    // 处理空仓库或 HEAD 损坏情况
+    if let Err(e) = revwalk.push_head() {
+        eprintln!("警告: 无法读取仓库 HEAD: {}", e);
+
+        // 打印可用分支，方便调试
+        if let Ok(branches) = repo.branches(None) {
+            eprintln!("发现的分支:");
+
+            for branch in branches {
+                if let Ok((branch, _)) = branch {
+                    if let Ok(Some(name)) = branch.name() {
+                        eprintln!("  - {}", name);
+                    }
+                }
+            }
+        }
+
+        return Ok(GitStats {
+            total_commits: 0,
+            total_contributors: 0,
+            first_commit_date: None,
+            last_commit_date: None,
+            contributors: Vec::new(),
+            commits_by_month: Vec::new(),
+        });
+    }
     let mut commits = Vec::new();
     let mut contributor_map: HashMap<String, ContributorStats> = HashMap::new();
     let mut commits_by_month: HashMap<String, usize> = HashMap::new();
