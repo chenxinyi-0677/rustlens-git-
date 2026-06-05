@@ -1,0 +1,38 @@
+[package]
+name = "rustlens"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Git 分析
+git2 = "0.18"
+
+# Rust 代码解析
+syn = { version = "2.0", features = ["full", "extra-traits"] }
+quote = "1.0"
+
+# 序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# TUI 界面
+ratatui = "0.26"
+crossterm = { version = "0.27", features = ["event-stream"] }
+
+# 错误处理
+anyhow = "1.0"
+thiserror = "1.0"
+
+# 并行处理
+rayon = "1.8"
+
+# 时间处理
+chrono = "0.4"
+
+# 文件遍历
+walkdir = "2.5"
+clap = { version = "4.6.1", features = ["derive"] }
+csv = "1.4.0"
+
+[dev-dependencies]
+tempfile = "3.10"
