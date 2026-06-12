@@ -389,7 +389,16 @@
             </table>
         </div>
     </div>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>项目演化分析</h2>
+                <p>分析项目开发活跃度与演化趋势。</p>
+            </div>
+        </div>
 
+        <div class="metric-grid" id="evolutionMetrics"></div>
+    </div>
     <div class="section">
         <div class="section-head">
             <div>
@@ -579,7 +588,16 @@
         document.getElementById("contributorsTable").innerHTML = contributorRows || `
             <tr><td colspan="4" class="small">没有贡献者数据</td></tr>
         `;
+        const evolution = data.project_evolution || {};
 
+        document.getElementById("evolutionMetrics").innerHTML = [
+            ["开发阶段", evolution.development_stage || "--"],
+            ["平均每周提交", evolution.avg_commits_per_week ?? 0],
+            ["最活跃月份", evolution.peak_month || "--"],
+            ["活跃趋势", evolution.activity_trend || "--"]
+        ]
+            .map(([name, value]) => metricCard(name, value))
+            .join("");
         const rustMetrics = [
             ["Struct", rust.struct_count ?? 0],
             ["Enum", rust.enum_count ?? 0],

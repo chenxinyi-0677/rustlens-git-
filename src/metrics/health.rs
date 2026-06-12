@@ -3,7 +3,7 @@ use crate::git::GitStats;
 use crate::rust::RustMetrics;
 use crate::metrics::trend::TrendPrediction;
 use crate::metrics::trend::predict;
-
+use crate::git::evolution::{analyze_project_evolution, ProjectEvolution};
 pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> HealthReport {
     let mut code_smells = Vec::new();
     let mut recommendations = Vec::new();
@@ -106,6 +106,32 @@ pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> Heal
         current,
     ];
     let trend_prediction = predict(&score_history);
+    let project_evolution = if let Ok(repo) = git2::Repository::open(".") {
+        if let Ok(mut revwalk) = repo.revwalk() {
+            let _ = revwalk.push_head();
+
+            let commits: Vec<_> = revwalk
+                .filter_map(|oid| oid.ok())
+                .filter_map(|oid| repo.find_commit(oid).ok())
+                .collect();
+
+            analyze_project_evolution(&commits)
+        } else {
+            ProjectEvolution{
+                development_stage: "Unknown".into(),
+                avg_commits_per_week: 0.0,
+                peak_month: "-".into(),
+                activity_trend: "-".into(),
+            }
+        }
+    } else {
+        ProjectEvolution {
+            development_stage: "Unknown".into(),
+            avg_commits_per_week: 0.0,
+            peak_month: "-".into(),
+            activity_trend: "-".into(),
+        }
+    };
     HealthReport {
         overall_score,
         rust_health,
@@ -114,6 +140,7 @@ pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> Heal
         git_stats: git_stats.clone(),
         rust_metrics: rust_metrics.clone(),
         trend_prediction,
+        project_evolution,
     }
 }
 

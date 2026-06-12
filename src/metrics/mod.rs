@@ -3,6 +3,7 @@ pub mod trend;
 
 use serde::{Deserialize, Serialize};
 use crate::metrics::trend::TrendPrediction;
+use crate::git::evolution::ProjectEvolution;
 //use crate::git::GitStats;
 //use crate::rust::RustMetrics;
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -13,7 +14,7 @@ pub struct HealthReport {
     pub code_smells: Vec<CodeSmell>,
     pub trend_prediction: TrendPrediction,
     pub recommendations: Vec<String>,
-
+    pub project_evolution: ProjectEvolution,
     // 新增
     pub git_stats: crate::git::GitStats,
     pub rust_metrics: crate::rust::RustMetrics,
