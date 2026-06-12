@@ -1,19 +1,22 @@
+use crate::metrics::{HealthReport, Severity};
 use ratatui::{
     layout::Rect,
     style::Color,
     widgets::{Block, Borders, List, ListItem, Paragraph},
     Frame,
 };
-use crate::metrics::{HealthReport, Severity};
 
 pub fn render_overview(f: &mut Frame, area: Rect, report: &HealthReport) {
     let chunks = ratatui::layout::Layout::default()
         .direction(ratatui::layout::Direction::Vertical)
-        .constraints([
-            ratatui::layout::Constraint::Length(3),
-            ratatui::layout::Constraint::Length(3),
-            ratatui::layout::Constraint::Min(0),
-        ].as_ref())
+        .constraints(
+            [
+                ratatui::layout::Constraint::Length(3),
+                ratatui::layout::Constraint::Length(3),
+                ratatui::layout::Constraint::Min(0),
+            ]
+            .as_ref(),
+        )
         .split(area);
 
     // 健康评分
@@ -61,7 +64,9 @@ pub fn render_rust_metrics(f: &mut Frame, area: Rect, _report: &HealthReport) {
 }
 
 pub fn render_code_smells(f: &mut Frame, area: Rect, report: &HealthReport) {
-    let items: Vec<ListItem> = report.code_smells.iter()
+    let items: Vec<ListItem> = report
+        .code_smells
+        .iter()
         .map(|smell| {
             let severity_icon = match smell.severity {
                 Severity::Critical => "🔴🔴",
@@ -69,21 +74,24 @@ pub fn render_code_smells(f: &mut Frame, area: Rect, report: &HealthReport) {
                 Severity::Medium => "🟡",
                 Severity::Low => "🟢",
             };
-            ListItem::new(format!("{} {}: {}", severity_icon, smell.file, smell.message))
+            ListItem::new(format!(
+                "{} {}: {}",
+                severity_icon, smell.file, smell.message
+            ))
         })
         .collect();
 
-    let list = List::new(items)
-        .block(Block::default().title("⚠️ 代码异味").borders(Borders::ALL));
+    let list = List::new(items).block(Block::default().title("⚠️ 代码异味").borders(Borders::ALL));
     f.render_widget(list, area);
 }
 
 pub fn render_recommendations(f: &mut Frame, area: Rect, report: &HealthReport) {
-    let items: Vec<ListItem> = report.recommendations.iter()
+    let items: Vec<ListItem> = report
+        .recommendations
+        .iter()
         .map(|rec| ListItem::new(format!("💡 {}", rec)))
         .collect();
 
-    let list = List::new(items)
-        .block(Block::default().title("改进建议").borders(Borders::ALL));
+    let list = List::new(items).block(Block::default().title("改进建议").borders(Borders::ALL));
     f.render_widget(list, area);
 }

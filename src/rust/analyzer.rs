@@ -2,8 +2,8 @@ use super::{FileMetrics, RustMetrics};
 use anyhow::Result;
 use std::fs;
 use std::path::Path;
-use walkdir::WalkDir;
 use syn::{parse_file, Item};
+use walkdir::WalkDir;
 
 pub fn analyze_project(project_path: &str) -> Result<RustMetrics> {
     let mut total_metrics = RustMetrics::default();
@@ -16,22 +16,7 @@ pub fn analyze_project(project_path: &str) -> Result<RustMetrics> {
     {
         let path = entry.path();
         if let Ok(metrics) = analyze_file(path) {
-            total_metrics.struct_count += metrics.struct_count;
-            total_metrics.enum_count += metrics.enum_count;
-            total_metrics.trait_count += metrics.trait_count;
-            total_metrics.impl_count += metrics.impl_count;
-            total_metrics.fn_count += metrics.fn_count;
-            total_metrics.unsafe_count += metrics.unsafe_count;
-            total_metrics.unwrap_count += metrics.unwrap_count;
-            total_metrics.expect_count += metrics.expect_count;
-            total_metrics.clone_count += metrics.clone_count;
-            total_metrics.loop_clone_count += metrics.loop_clone_count;
-            total_metrics.collect_count += metrics.collect_count;
-            total_metrics.string_alloc_count += metrics.string_alloc_count;
-            total_metrics.rc_count += metrics.rc_count;
-            total_metrics.arc_count += metrics.arc_count;
-            total_metrics.refcell_count += metrics.refcell_count;
-            total_metrics.mutex_count += metrics.mutex_count;
+            total_metrics += &metrics;
             total_metrics.total_files += 1;
 
             _file_metrics.push(FileMetrics {
@@ -77,7 +62,8 @@ pub fn analyze_file(file_path: &Path) -> Result<RustMetrics> {
     // 性能增强检测
     metrics.loop_clone_count = detect_loop_clones(&content);
     metrics.collect_count = content.matches(".collect(").count();
-    metrics.string_alloc_count = content.matches("String::from(").count() + content.matches("format!(").count();
+    metrics.string_alloc_count =
+        content.matches("String::from(").count() + content.matches("format!(").count();
 
     Ok(metrics)
 }

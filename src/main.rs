@@ -1,7 +1,7 @@
-use rustlens::RustLens;
+use rustlens::metrics;
 use rustlens::report;
 use rustlens::ui;
-use rustlens::metrics;
+use rustlens::RustLens;
 
 use anyhow::Result;
 use std::path::PathBuf;
@@ -128,32 +128,83 @@ fn print_table_report(report: &metrics::HealthReport) {
     println!("Git Repository Analysis");
     println!("──────────────────────────────────────────────────────────────");
     println!("Total commits         : {}", report.git_stats.total_commits);
-    println!("Contributors          : {}", report.git_stats.total_contributors);
-    println!("First commit date     : {:?}", report.git_stats.first_commit_date);
-    println!("Last commit date      : {:?}", report.git_stats.last_commit_date);
-    println!("Top contributors      : {:?}", report.git_stats.contributors);
-    println!("Commits by month      : {:?}", report.git_stats.commits_by_month);
+    println!(
+        "Contributors          : {}",
+        report.git_stats.total_contributors
+    );
+    println!(
+        "First commit date     : {:?}",
+        report.git_stats.first_commit_date
+    );
+    println!(
+        "Last commit date      : {:?}",
+        report.git_stats.last_commit_date
+    );
+    println!(
+        "Top contributors      : {:?}",
+        report.git_stats.contributors
+    );
+    println!(
+        "Commits by month      : {:?}",
+        report.git_stats.commits_by_month
+    );
 
     println!();
     println!("Rust Code Analysis");
     println!("──────────────────────────────────────────────────────────────");
-    println!("Total files           : {}", report.rust_metrics.total_files);
-    println!("Total lines           : {}", report.rust_metrics.total_lines);
-    println!("Structs               : {}", report.rust_metrics.struct_count);
+    println!(
+        "Total files           : {}",
+        report.rust_metrics.total_files
+    );
+    println!(
+        "Total lines           : {}",
+        report.rust_metrics.total_lines
+    );
+    println!(
+        "Structs               : {}",
+        report.rust_metrics.struct_count
+    );
     println!("Enums                 : {}", report.rust_metrics.enum_count);
-    println!("Traits                : {}", report.rust_metrics.trait_count);
+    println!(
+        "Traits                : {}",
+        report.rust_metrics.trait_count
+    );
     println!("Impl blocks           : {}", report.rust_metrics.impl_count);
     println!("Functions             : {}", report.rust_metrics.fn_count);
-    println!("unwrap() calls        : {}", report.rust_metrics.unwrap_count);
-    println!("expect() calls        : {}", report.rust_metrics.expect_count);
-    println!("clone() calls         : {}", report.rust_metrics.clone_count);
-    println!("loop clone() calls    : {}", report.rust_metrics.loop_clone_count);
-    println!("collect() calls       : {}", report.rust_metrics.collect_count);
-    println!("unsafe blocks         : {}", report.rust_metrics.unsafe_count);
+    println!(
+        "unwrap() calls        : {}",
+        report.rust_metrics.unwrap_count
+    );
+    println!(
+        "expect() calls        : {}",
+        report.rust_metrics.expect_count
+    );
+    println!(
+        "clone() calls         : {}",
+        report.rust_metrics.clone_count
+    );
+    println!(
+        "loop clone() calls    : {}",
+        report.rust_metrics.loop_clone_count
+    );
+    println!(
+        "collect() calls       : {}",
+        report.rust_metrics.collect_count
+    );
+    println!(
+        "unsafe blocks         : {}",
+        report.rust_metrics.unsafe_count
+    );
     println!("Rc usage              : {}", report.rust_metrics.rc_count);
     println!("Arc usage             : {}", report.rust_metrics.arc_count);
-    println!("RefCell usage         : {}", report.rust_metrics.refcell_count);
-    println!("Mutex usage           : {}", report.rust_metrics.mutex_count);
+    println!(
+        "RefCell usage         : {}",
+        report.rust_metrics.refcell_count
+    );
+    println!(
+        "Mutex usage           : {}",
+        report.rust_metrics.mutex_count
+    );
 
     println!();
     println!("Health Metrics");
@@ -183,13 +234,7 @@ fn print_table_report(report: &metrics::HealthReport) {
                 metrics::Severity::Low => "LOW",
             };
 
-            println!(
-                "{} {:<8} {:<15} {}",
-                icon,
-                level,
-                smell.file,
-                smell.message
-            );
+            println!("{} {:<8} {:<15} {}", icon, level, smell.file, smell.message);
         }
     }
 
@@ -213,14 +258,7 @@ fn print_table_report(report: &metrics::HealthReport) {
 fn print_metric(name: &str, score: u8) {
     let filled = (score as usize / 10).min(10);
 
-    let bar =
-        "■".repeat(filled)
-            + &"□".repeat(10 - filled);
+    let bar = "■".repeat(filled) + &"□".repeat(10 - filled);
 
-    println!(
-        "{:<18} [{}] {:>3}/100",
-        name,
-        bar,
-        score
-    );
+    println!("{:<18} [{}] {:>3}/100", name, bar, score);
 }

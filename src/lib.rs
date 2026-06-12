@@ -1,11 +1,10 @@
 pub mod git;
-pub mod rust;
 pub mod metrics;
 pub mod report;
+pub mod rust;
 pub mod ui;
 
 use anyhow::Result;
-
 
 pub struct RustLens {
     repo_path: String,
@@ -29,4 +28,3 @@ impl RustLens {
         Ok(report)
     }
 }
-

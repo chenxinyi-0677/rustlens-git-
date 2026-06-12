@@ -1,4 +1,6 @@
 pub mod analyzer;
+
+use std::ops::AddAssign;
 #[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct RustMetrics {
     // 类型与函数计数
@@ -28,6 +30,29 @@ pub struct RustMetrics {
     // Project
     pub total_files: usize,
     pub total_lines: usize,
+}
+
+impl AddAssign<&RustMetrics> for RustMetrics {
+    fn add_assign(&mut self, rhs: &RustMetrics) {
+        self.struct_count += rhs.struct_count;
+        self.enum_count += rhs.enum_count;
+        self.trait_count += rhs.trait_count;
+        self.impl_count += rhs.impl_count;
+        self.fn_count += rhs.fn_count;
+        self.unsafe_count += rhs.unsafe_count;
+        self.unwrap_count += rhs.unwrap_count;
+        self.expect_count += rhs.expect_count;
+        self.clone_count += rhs.clone_count;
+        self.loop_clone_count += rhs.loop_clone_count;
+        self.collect_count += rhs.collect_count;
+        self.string_alloc_count += rhs.string_alloc_count;
+        self.rc_count += rhs.rc_count;
+        self.arc_count += rhs.arc_count;
+        self.refcell_count += rhs.refcell_count;
+        self.mutex_count += rhs.mutex_count;
+        self.total_files += rhs.total_files;
+        self.total_lines += rhs.total_lines;
+    }
 }
 
 #[derive(Debug, Clone)]

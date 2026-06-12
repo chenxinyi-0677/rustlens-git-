@@ -1,7 +1,7 @@
 pub mod health;
 pub mod trend;
 
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
 //use crate::git::GitStats;
 //use crate::rust::RustMetrics;
 #[derive(Debug, Clone, Serialize, Deserialize)]

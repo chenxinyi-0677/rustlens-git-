@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use rustlens::{RustLens, metrics::Severity};
+    use rustlens::RustLens;
 
     #[test]
     fn test_analyze_self() {
@@ -17,7 +17,9 @@ mod tests {
         let lens = RustLens::new("tests/fixtures/sample_project".to_string());
         let report = lens.analyze().unwrap();
 
-        let has_unwrap = report.code_smells.iter()
+        let has_unwrap = report
+            .code_smells
+            .iter()
             .any(|s| s.message.contains("unwrap"));
 
         // sample_project 中应该检测到 unwrap

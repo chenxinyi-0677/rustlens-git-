@@ -175,10 +175,10 @@
             );
 
             let months=
-                Object.keys(data.git_stats.commits_by_month);
+                data.git_stats.commits_by_month.map(([month])=>month);
 
             let values=
-                Object.values(data.git_stats.commits_by_month);
+                data.git_stats.commits_by_month.map(([, count])=>count);
 
             new Chart(
                 document.getElementById("gitChart"),
