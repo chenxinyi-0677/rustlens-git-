@@ -63,27 +63,36 @@ fn main() -> Result<()> {
         // 启动 TUI 模式
         ui::run(report)?;
     } else {
-        // 命令行输出模式
         match cli.format.as_str() {
             "json" => {
                 let json = serde_json::to_string_pretty(&report)?;
+
                 if let Some(output) = cli.output {
                     std::fs::write(output, json)?;
                 } else {
                     println!("{}", json);
                 }
             }
+
             "csv" => {
                 let csv = report::exporter::to_csv(&report)?;
+
                 if let Some(output) = cli.output {
                     std::fs::write(output, csv)?;
                 } else {
                     println!("{}", csv);
                 }
             }
+
             _ => {
                 // 默认表格输出
                 print_table_report(&report);
+
+                // 自动生成 Dashboard 使用的 report.json
+                let json = serde_json::to_string_pretty(&report)?;
+                std::fs::write("report.json", json)?;
+
+                println!("Report saved to report.json");
             }
         }
     }

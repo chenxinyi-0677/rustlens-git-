@@ -1,202 +1,737 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RustLens Dashboard</title>
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <style>
-        body{
-            font-family:Arial;
-            background:#f5f7fb;
-            margin:40px;
+        :root{
+            --bg: #f4f7fb;
+            --panel: #ffffff;
+            --border: #dbe4f0;
+            --text: #1f2937;
+            --muted: #667085;
+            --accent: #2563eb;
+            --accent-2: #0f766e;
+            --danger: #dc2626;
+            --warn: #d97706;
+            --ok: #15803d;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         }
 
-        .card{
-            background:white;
-            padding:25px;
-            border-radius:15px;
-            box-shadow:0 3px 10px rgba(0,0,0,.1);
-            margin-bottom:25px;
+        * {
+            box-sizing: border-box;
         }
 
-        h1{
-            color:#2d3748;
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background:
+                linear-gradient(180deg, #f8fbff 0%, #f4f7fb 100%);
         }
 
-        .score{
-            font-size:50px;
-            font-weight:bold;
-            color:#2563eb;
+        .page {
+            max-width: 1480px;
+            margin: 0 auto;
+            padding: 28px 20px 40px;
         }
 
-        .metric{
-            margin:10px 0;
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 24px 24px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
         }
 
-        .smell{
-            color:#dc2626;
+        .hero h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .banner {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            display: none;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat .label {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .stat .value {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .stat .sub {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status-excellent { color: var(--ok); }
+        .status-good { color: var(--accent-2); }
+        .status-warning { color: var(--warn); }
+        .status-critical { color: var(--danger); }
+
+        .section {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .section h2 {
+            margin: 0 0 14px;
+            font-size: 20px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 16px;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 640px;
+            background: #fff;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 11px 12px;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .chip.low { background: #ecfdf5; color: #166534; }
+        .chip.medium { background: #fffbeb; color: #92400e; }
+        .chip.high { background: #fef2f2; color: #b91c1c; }
+        .chip.critical { background: #fee2e2; color: #991b1b; }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .metric-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: #fbfdff;
+        }
+
+        .metric-item .name {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .metric-item .num {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .list {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .list li {
+            margin-bottom: 8px;
+        }
+
+        .code {
+            margin: 0;
+            padding: 14px;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #e2e8f0;
+            overflow: auto;
+            max-height: 420px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .chart-box {
+            min-height: 320px;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 1200px) {
+            .summary-grid,
+            .three-col,
+            .metric-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .page {
+                padding: 14px;
+            }
+
+            .summary-grid,
+            .three-col,
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
         }
     </style>
-
 </head>
-
 <body>
+<div class="page">
+    <div class="hero">
+        <h1>RustLens 完整报告</h1>
+        <p>把仓库里的 Git、Rust 代码、健康评分、异味和建议一次展示出来。</p>
+        <div id="banner" class="banner"></div>
+    </div>
 
-<h1>🦀 RustLens Dashboard</h1>
+    <div class="summary-grid">
+        <div class="stat">
+            <div class="label">Overall Score</div>
+            <div id="overall" class="value">--</div>
+            <div id="overallStatus" class="sub"></div>
+        </div>
+        <div class="stat">
+            <div class="label">Git Commits</div>
+            <div id="commits" class="value">--</div>
+            <div id="commitRange" class="sub"></div>
+        </div>
+        <div class="stat">
+            <div class="label">Contributors</div>
+            <div id="contributors" class="value">--</div>
+            <div class="sub">Git 分析结果</div>
+        </div>
+        <div class="stat">
+            <div class="label">Rust Files</div>
+            <div id="rustFiles" class="value">--</div>
+            <div class="sub">被扫描的 `.rs` 文件数</div>
+        </div>
+        <div class="stat">
+            <div class="label">Rust Lines</div>
+            <div id="rustLines" class="value">--</div>
+            <div class="sub">源码总行数</div>
+        </div>
+        <div class="stat">
+            <div class="label">Issues</div>
+            <div id="issues" class="value">--</div>
+            <div class="sub">代码异味条数</div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>健康趋势预测</h2>
+                <p>基于历史健康评分预测未来项目质量变化趋势。</p>
+            </div>
+        </div>
 
-<div class="card">
-    <h2>Overall Health</h2>
+        <div class="two-col">
+            <div class="chart-box">
+                <canvas id="trendChart"></canvas>
+            </div>
 
-    <div class="score" id="overall"></div>
+            <div class="metric-grid" id="trendMetrics"></div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>项目能力</h2>
+                <p>这里展示的是代码里已经实现的功能模块。</p>
+            </div>
+        </div>
+        <div class="three-col" id="capabilities"></div>
+    </div>
 
-    <div id="scores"></div>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>健康评分</h2>
+                <p>总分和四个子维度。</p>
+            </div>
+        </div>
+        <div class="two-col">
+            <div class="chart-box">
+                <canvas id="healthChart"></canvas>
+            </div>
+            <div>
+                <div class="metric-grid" id="healthMetrics"></div>
+            </div>
+        </div>
+    </div>
 
-    <canvas id="healthChart"></canvas>
-</div>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>Git 分析</h2>
+                <p>提交、贡献者和按月统计。</p>
+            </div>
+        </div>
+        <div class="two-col">
+            <div class="chart-box">
+                <canvas id="gitChart"></canvas>
+            </div>
+            <div class="metric-grid" id="gitSummary"></div>
+        </div>
+        <div style="height: 14px"></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>贡献者</th>
+                        <th>提交数</th>
+                        <th>新增行</th>
+                        <th>删除行</th>
+                    </tr>
+                </thead>
+                <tbody id="contributorsTable"></tbody>
+            </table>
+        </div>
+    </div>
 
-<div class="card">
-    <h2>Git Statistics</h2>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>Rust 指标</h2>
+                <p>把分析器统计到的所有 Rust 指标都展开。</p>
+            </div>
+        </div>
+        <div class="two-col">
+            <div class="chart-box">
+                <canvas id="metricChart"></canvas>
+            </div>
+            <div class="metric-grid" id="rustMetricGrid"></div>
+        </div>
+    </div>
 
-    <p>Total Commits:
-        <span id="commits"></span>
-    </p>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>代码异味</h2>
+                <p>显示严重级别、文件和信息。</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Severity</th>
+                        <th>File</th>
+                        <th>Line</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="smellsTable"></tbody>
+            </table>
+        </div>
+    </div>
 
-    <p>Contributors:
-        <span id="contributors"></span>
-    </p>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>优化建议</h2>
+                <p>与代码异味对应的建议项。</p>
+            </div>
+        </div>
+        <ul id="recs" class="list"></ul>
+    </div>
 
-    <canvas id="gitChart"></canvas>
-</div>
-
-<div class="card">
-    <h2>Rust Metrics</h2>
-
-    <canvas id="metricChart"></canvas>
-</div>
-
-<div class="card">
-    <h2>Code Smells</h2>
-
-    <ul id="smells"></ul>
-</div>
-
-<div class="card">
-    <h2>Recommendations</h2>
-
-    <ul id="recs"></ul>
+    <div class="section">
+        <div class="section-head">
+            <div>
+                <h2>原始报告</h2>
+                <p>便于对照前端展示和后端输出。</p>
+            </div>
+        </div>
+        <pre id="rawData" class="code">Loading...</pre>
+    </div>
 </div>
 
 <script>
+    const capabilities = [
+        {
+            title: "Git 仓库分析",
+            text: "统计提交总数、贡献者、首尾提交日期、按月提交趋势。"
+        },
+        {
+            title: "Rust 代码分析",
+            text: "扫描 struct、enum、trait、impl、fn，以及 unwrap、expect、clone、unsafe、collect 等模式。"
+        },
+        {
+            title: "健康评分",
+            text: "输出安全性、性能、可维护性和 Rust 惯用法四个维度的分数。"
+        },
+        {
+            title: "报告导出",
+            text: "支持 JSON、CSV 和命令行表格输出。"
+        },
+        {
+            title: "终端界面",
+            text: "提供 TUI 页面查看概览、指标、异味和建议。"
+        },
+        {
+            title: "网页仪表盘",
+            text: "把分析结果放到浏览器里集中查看。"
+        }
+    ];
 
-    fetch("report.json")
-        .then(r=>r.json())
-        .then(data=>{
+    function severityClass(severity) {
+        const value = String(severity || "").toLowerCase();
+        if (value === "critical") return "critical";
+        if (value === "high") return "high";
+        if (value === "medium") return "medium";
+        return "low";
+    }
 
-            document.getElementById("overall").innerText=
-                data.overall_score+"/100";
+    function statusClass(score) {
+        if (score >= 80) return "status-excellent";
+        if (score >= 60) return "status-good";
+        if (score >= 40) return "status-warning";
+        return "status-critical";
+    }
 
-            document.getElementById("scores").innerHTML=`
-        Safety: ${data.rust_health.safety_score}<br>
-        Performance: ${data.rust_health.performance_score}<br>
-        Maintainability: ${data.rust_health.maintainability_score}<br>
-        Rust Idioms: ${data.rust_health.idiom_score}
-    `;
+    function scoreStatus(score) {
+        if (score >= 80) return "EXCELLENT";
+        if (score >= 60) return "GOOD";
+        if (score >= 40) return "WARNING";
+        return "CRITICAL";
+    }
 
-            document.getElementById("commits").innerText=
-                data.git_stats.total_commits;
+    function metricCard(name, value) {
+        return `
+            <div class="metric-item">
+                <div class="name">${name}</div>
+                <div class="num">${value}</div>
+            </div>
+        `;
+    }
 
-            document.getElementById("contributors").innerText=
-                data.git_stats.total_contributors;
+    function renderCapabilities() {
+        document.getElementById("capabilities").innerHTML = capabilities
+            .map(item => `
+                <div class="stat">
+                    <div class="label">Capability</div>
+                    <div class="value" style="font-size:18px">${item.title}</div>
+                    <div class="sub">${item.text}</div>
+                </div>
+            `)
+            .join("");
+    }
 
-            data.code_smells.forEach(s=>{
-                let li=document.createElement("li");
-                li.className="smell";
-                li.innerText=
-                    `[${s.file}] ${s.message}`;
-                smells.appendChild(li);
-            });
+    async function loadReport() {
+        renderCapabilities();
 
-            data.recommendations.forEach(r=>{
-                let li=document.createElement("li");
-                li.innerText=r;
-                recs.appendChild(li);
-            });
+        const rawText = await fetch("report.json").then(r => r.text());
+        document.getElementById("rawData").textContent = rawText;
 
-            new Chart(
-                document.getElementById("healthChart"),
-                {
-                    type:"radar",
-                    data:{
-                        labels:[
-                            "Safety",
-                            "Performance",
-                            "Maintainability",
-                            "Idioms"
-                        ],
-                        datasets:[{
-                            label:"Health",
-                            data:[
-                                data.rust_health.safety_score,
-                                data.rust_health.performance_score,
-                                data.rust_health.maintainability_score,
-                                data.rust_health.idiom_score
-                            ]
-                        }]
+        let data;
+        try {
+            data = JSON.parse(rawText);
+        } catch (error) {
+            document.getElementById("banner").style.display = "block";
+            document.getElementById("banner").textContent = "report.json 不是有效 JSON，页面已显示原始内容，但无法渲染结构化图表。";
+            return;
+        }
+
+        const overall = data.overall_score ?? 0;
+        const health = data.rust_health || {};
+        const git = data.git_stats || {};
+        const rust = data.rust_metrics || {};
+        const smells = Array.isArray(data.code_smells) ? data.code_smells : [];
+        const recs = Array.isArray(data.recommendations) ? data.recommendations : [];
+        const trend = data.trend_prediction || {};
+
+        document.getElementById("overall").textContent = `${overall}/100`;
+        document.getElementById("overallStatus").textContent = scoreStatus(overall);
+        document.getElementById("overallStatus").className = `sub ${statusClass(overall)}`;
+
+        document.getElementById("commits").textContent = git.total_commits ?? 0;
+        document.getElementById("contributors").textContent = git.total_contributors ?? 0;
+        document.getElementById("rustFiles").textContent = rust.total_files ?? 0;
+        document.getElementById("rustLines").textContent = rust.total_lines ?? 0;
+        document.getElementById("issues").textContent = smells.length;
+        document.getElementById("commitRange").textContent =
+            `${git.first_commit_date || "--"} 到 ${git.last_commit_date || "--"}`;
+
+        document.getElementById("healthMetrics").innerHTML = [
+            ["Safety", `${health.safety_score ?? 0}/100`],
+            ["Performance", `${health.performance_score ?? 0}/100`],
+            ["Maintainability", `${health.maintainability_score ?? 0}/100`],
+            ["Rust Idioms", `${health.idiom_score ?? 0}/100`]
+        ].map(([name, value]) => metricCard(name, value)).join("");
+
+        document.getElementById("gitSummary").innerHTML = [
+            ["First Commit", git.first_commit_date || "--"],
+            ["Last Commit", git.last_commit_date || "--"],
+            ["Contributors", git.total_contributors ?? 0],
+            ["Commit Months", (git.commits_by_month || []).length]
+        ].map(([name, value]) => metricCard(name, value)).join("");
+
+        const contributorRows = (git.contributors || []).map(item => `
+            <tr>
+                <td>${item.name ?? "--"}</td>
+                <td>${item.commit_count ?? 0}</td>
+                <td>${item.lines_added ?? 0}</td>
+                <td>${item.lines_deleted ?? 0}</td>
+            </tr>
+        `).join("");
+        document.getElementById("contributorsTable").innerHTML = contributorRows || `
+            <tr><td colspan="4" class="small">没有贡献者数据</td></tr>
+        `;
+
+        const rustMetrics = [
+            ["Struct", rust.struct_count ?? 0],
+            ["Enum", rust.enum_count ?? 0],
+            ["Trait", rust.trait_count ?? 0],
+            ["Impl", rust.impl_count ?? 0],
+            ["Fn", rust.fn_count ?? 0],
+            ["Unsafe", rust.unsafe_count ?? 0],
+            ["Unwrap", rust.unwrap_count ?? 0],
+            ["Expect", rust.expect_count ?? 0],
+            ["Clone", rust.clone_count ?? 0],
+            ["Loop Clone", rust.loop_clone_count ?? 0],
+            ["Collect", rust.collect_count ?? 0],
+            ["String Alloc", rust.string_alloc_count ?? 0],
+            ["Rc", rust.rc_count ?? 0],
+            ["Arc", rust.arc_count ?? 0],
+            ["RefCell", rust.refcell_count ?? 0],
+            ["Mutex", rust.mutex_count ?? 0],
+            ["Files", rust.total_files ?? 0],
+            ["Lines", rust.total_lines ?? 0]
+        ];
+        document.getElementById("rustMetricGrid").innerHTML = rustMetrics
+            .map(([name, value]) => metricCard(name, value))
+            .join("");
+
+        document.getElementById("smellsTable").innerHTML = smells.length
+            ? smells.map(item => `
+                <tr>
+                    <td><span class="chip ${severityClass(item.severity)}">${item.severity ?? "--"}</span></td>
+                    <td>${item.file ?? "--"}</td>
+                    <td>${item.line ?? "--"}</td>
+                    <td>${item.message ?? "--"}</td>
+                </tr>
+            `).join("")
+            : `<tr><td colspan="4" class="small">没有检测到代码异味</td></tr>`;
+
+        document.getElementById("recs").innerHTML = recs.length
+            ? recs.map(rec => `<li>${rec}</li>`).join("")
+            : `<li class="small">没有建议项</li>`;
+        document.getElementById("trendMetrics").innerHTML = [
+            ["Current", `${trend.current_score ?? overall}/100`],
+            ["7 Days", `${trend.predicted_7_days ?? overall}/100`],
+            ["30 Days", `${trend.predicted_30_days ?? overall}/100`],
+            ["Risk", trend.risk_level ?? "Unknown"]
+        ].map(([name, value]) => metricCard(name, value)).join("");
+        const healthCtx = document.getElementById("healthChart");
+        new Chart(healthCtx, {
+            type: "radar",
+            data: {
+                labels: ["Safety", "Performance", "Maintainability", "Idioms"],
+                datasets: [{
+                    label: "Health",
+                    data: [
+                        health.safety_score ?? 0,
+                        health.performance_score ?? 0,
+                        health.maintainability_score ?? 0,
+                        health.idiom_score ?? 0
+                    ],
+                    borderColor: "#2563eb",
+                    backgroundColor: "rgba(37, 99, 235, 0.16)",
+                    pointBackgroundColor: "#2563eb"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        suggestedMin: 0,
+                        suggestedMax: 100
                     }
                 }
-            );
-
-            new Chart(
-                document.getElementById("metricChart"),
-                {
-                    type:"bar",
-                    data:{
-                        labels:[
-                            "Struct",
-                            "Enum",
-                            "Trait",
-                            "Impl",
-                            "Function"
-                        ],
-                        datasets:[{
-                            label:"Count",
-                            data:[
-                                data.rust_metrics.struct_count,
-                                data.rust_metrics.enum_count,
-                                data.rust_metrics.trait_count,
-                                data.rust_metrics.impl_count,
-                                data.rust_metrics.fn_count
-                            ]
-                        }]
-                    }
-                }
-            );
-
-            let months=
-                data.git_stats.commits_by_month.map(([month])=>month);
-
-            let values=
-                data.git_stats.commits_by_month.map(([, count])=>count);
-
-            new Chart(
-                document.getElementById("gitChart"),
-                {
-                    type:"line",
-                    data:{
-                        labels:months,
-                        datasets:[{
-                            label:"Commits",
-                            data:values
-                        }]
-                    }
-                }
-            );
-
+            }
         });
 
-</script>
+        const metricCtx = document.getElementById("metricChart");
+        new Chart(metricCtx, {
+            type: "bar",
+            data: {
+                labels: rustMetrics.map(([name]) => name),
+                datasets: [{
+                    label: "Count",
+                    data: rustMetrics.map(([, value]) => value),
+                    backgroundColor: "rgba(15, 118, 110, 0.7)"
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
 
+        const months = (git.commits_by_month || []).map(([month]) => month);
+        const values = (git.commits_by_month || []).map(([, count]) => count);
+        new Chart(document.getElementById("gitChart"), {
+            type: "line",
+            data: {
+                labels: months,
+                datasets: [{
+                    label: "Commits",
+                    data: values,
+                    borderColor: "#0f766e",
+                    backgroundColor: "rgba(15, 118, 110, 0.14)",
+                    tension: 0.25,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+        new Chart(document.getElementById("trendChart"), {
+            type: "line",
+            data: {
+                labels: ["Current", "7 Days", "30 Days"],
+                datasets: [{
+                    label: "Health Forecast",
+                    data: [
+                        trend.current_score ?? overall,
+                        trend.predicted_7_days ?? overall,
+                        trend.predicted_30_days ?? overall
+                    ],
+                    borderColor: "#dc2626",
+                    backgroundColor: "rgba(220,38,38,0.12)",
+                    tension: 0.35,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+    }
+
+    loadReport().catch(error => {
+        document.getElementById("banner").style.display = "block";
+        document.getElementById("banner").textContent = `加载失败: ${error.message}`;
+        document.getElementById("rawData").textContent = String(error);
+    });
+</script>
 </body>
 </html>

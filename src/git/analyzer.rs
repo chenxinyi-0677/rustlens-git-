@@ -64,7 +64,25 @@ pub fn analyze_repo(repo_path: &str) -> Result<GitStats> {
                 lines_added: 0,
                 lines_deleted: 0,
             });
+
         stats.commit_count += 1;
+
+        // 统计当前提交的新增/删除行
+        if commit.parent_count() > 0 {
+            if let Ok(parent) = commit.parent(0) {
+                if let (Ok(parent_tree), Ok(tree)) = (parent.tree(), commit.tree()) {
+                    if let Ok(diff) =
+                        repo.diff_tree_to_tree(Some(&parent_tree), Some(&tree), None)
+                    {
+                        if let Ok(diff_stats) = diff.stats() {
+                            stats.lines_added += diff_stats.insertions();
+                            stats.lines_deleted += diff_stats.deletions();
+                        }
+                    }
+                }
+            }
+        }
+
         total_commits += 1;
     }
 

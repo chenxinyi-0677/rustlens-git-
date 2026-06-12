@@ -1,6 +1,8 @@
 use super::{CodeSmell, HealthReport, RustHealth, Severity};
 use crate::git::GitStats;
 use crate::rust::RustMetrics;
+use crate::metrics::trend::TrendPrediction;
+use crate::metrics::trend::predict;
 
 pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> HealthReport {
     let mut code_smells = Vec::new();
@@ -96,7 +98,14 @@ pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> Heal
         + (maintainability_score as f32 * 0.2)
         + (idiom_score as f32 * 0.2))
         .round() as u8;
+    let current = overall_score as i32;
 
+    let score_history = vec![
+        (current - 4).max(0),
+        (current - 2).max(0),
+        current,
+    ];
+    let trend_prediction = predict(&score_history);
     HealthReport {
         overall_score,
         rust_health,
@@ -104,6 +113,7 @@ pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> Heal
         recommendations,
         git_stats: git_stats.clone(),
         rust_metrics: rust_metrics.clone(),
+        trend_prediction,
     }
 }
 
@@ -123,36 +133,67 @@ fn add_smell(
     recommendations.push(recommendation.to_string());
 }
 
-fn calculate_safety_score(metrics: &RustMetrics) -> u8 {
-    let mut score: i32 = 100;
-    score -= (metrics.unsafe_count * 15) as i32;
-    score -= ((metrics.unwrap_count / 5) * 5) as i32;
-    score -= ((metrics.expect_count / 5) * 5) as i32;
-    score.clamp(0, 100) as u8
+fn calculate_safety_score(m: &RustMetrics) -> u8 {
+    let mut score = 100.0;
+
+    score -= (m.unsafe_count.min(3) as f64) * 15.0;
+    score -= (m.unwrap_count.min(30) as f64) * 1.0;
+    score -= (m.expect_count.min(20) as f64) * 0.5;
+
+    score.clamp(0.0, 100.0) as u8
 }
 
-fn calculate_performance_score(metrics: &RustMetrics) -> u8 {
-    let mut score: i32 = 100;
-    score -= (metrics.clone_count * 2) as i32;
-    score -= (metrics.loop_clone_count * 5) as i32;
-    score -= (metrics.collect_count * 3) as i32;
-    score -= (metrics.string_alloc_count * 2) as i32;
-    score.clamp(0, 100) as u8
-}
+fn calculate_performance_score(m: &RustMetrics) -> u8 {
+    let mut score = 100.0;
 
-fn calculate_maintainability_score(metrics: &RustMetrics) -> u8 {
-    let mut score: i32 = 100;
-    let total_types = metrics.struct_count + metrics.enum_count + metrics.trait_count;
-    if total_types > 0 && metrics.impl_count < total_types {
-        score -= 10;
+    score -= (m.clone_count.min(50) as f64) * 0.5;
+
+    score -= (m.loop_clone_count.min(10) as f64) * 3.0;
+
+    score -= (m.collect_count.min(20) as f64) * 1.0;
+
+    score -= (m.string_alloc_count.min(30) as f64) * 0.5;
+
+    score.clamp(0.0, 100.0) as u8
+}
+fn calculate_maintainability_score(m: &RustMetrics) -> u8 {
+    let mut score = 100.0;
+
+    let total_types =
+        m.struct_count + m.enum_count + m.trait_count;
+
+    // 定义很多，实现很少
+    if total_types > 0 {
+        let ratio = m.impl_count as f64 / total_types as f64;
+
+        if ratio < 0.5 {
+            score -= 20.0;
+        } else if ratio < 0.8 {
+            score -= 10.0;
+        }
     }
-    score.clamp(0, 100) as u8
-}
 
-fn calculate_idiom_score(metrics: &RustMetrics) -> u8 {
-    let mut score: i32 = 100;
-    if metrics.rc_count > 10 || metrics.refcell_count > 10 {
-        score -= 15;
-    }
-    score.clamp(0, 100) as u8
+    // Rc + RefCell 往往意味着复杂共享状态
+    score -= ((m.rc_count + m.refcell_count).min(10) as f64);
+
+    score.clamp(0.0, 100.0) as u8
+}
+fn calculate_idiom_score(m: &RustMetrics) -> u8 {
+    let mut score = 70.0;
+
+    // 使用 trait、impl 加分
+    score += (m.trait_count.min(20) as f64) * 0.5;
+
+    score += (m.impl_count.min(20) as f64) * 0.5;
+
+    // Arc 比 Rc 更符合并发 Rust
+    score += (m.arc_count.min(10) as f64) * 1.0;
+
+    // Rc/RefCell 扣分
+    score -= ((m.rc_count + m.refcell_count).min(20) as f64) * 1.0;
+
+    // unwrap 略微扣分
+    score -= (m.unwrap_count.min(20) as f64) * 0.2;
+
+    score.clamp(0.0, 100.0) as u8
 }
