@@ -61,23 +61,22 @@ fn main() -> Result<()> {
 
     if cli.tui {
         // 启动 TUI 模式
-        ui::run(report)?;  // ← 加上 ?
+        ui::run(report)?;
     } else {
         // 命令行输出模式
         match cli.format.as_str() {
             "json" => {
-                let json = serde_json::to_string_pretty(&report)?;  // ← 加上 ? 和 let
+                let json = serde_json::to_string_pretty(&report)?;
                 if let Some(output) = cli.output {
-                    std::fs::write(output, json)?;  // ← 加上 ?
+                    std::fs::write(output, json)?;
                 } else {
                     println!("{}", json);
                 }
             }
             "csv" => {
-                // CSV 导出逻辑
-                let csv = report::exporter::to_csv(&report)?;  // ← 加上 ? 和 let
+                let csv = report::exporter::to_csv(&report)?;
                 if let Some(output) = cli.output {
-                    std::fs::write(output, csv)?;  // ← 加上 ?
+                    std::fs::write(output, csv)?;
                 } else {
                     println!("{}", csv);
                 }
@@ -92,54 +91,136 @@ fn main() -> Result<()> {
     Ok(())
 }
 
+// --------- 输出函数，独立在 main 外部 ---------
 fn print_table_report(report: &metrics::HealthReport) {
-    println!("\n╔══════════════════════════════════════════════════════════════════╗");
-    println!("║                        🔬 RustLens 分析报告                        ║");
-    println!("╚══════════════════════════════════════════════════════════════════╝\n");
+    println!();
+    println!("╔══════════════════════════════════════════════════════════════╗");
+    println!("║                        RustLens v1.0                        ║");
+    println!("║              Rust Project Health Analyzer                   ║");
+    println!("╚══════════════════════════════════════════════════════════════╝");
 
-    // 健康评分
-    let score_char = match report.overall_score {
-        80..=100 => "🟢",
-        60..=79 => "🟡",
-        _ => "🔴",
+    let status = match report.overall_score {
+        80..=100 => "EXCELLENT",
+        60..=79 => "GOOD",
+        40..=59 => "WARNING",
+        _ => "CRITICAL",
     };
-    println!("📊 整体健康评分: {} {}/100", score_char, report.overall_score);
 
-    // 各维度评分
-    println!("\n📈 各维度评分:");
-    print_score_line("🔒 安全性", report.rust_health.safety_score);
-    print_score_line("⚡ 性能", report.rust_health.performance_score);
-    print_score_line("🔧 可维护性", report.rust_health.maintainability_score);
-    print_score_line("🦀 Rust惯用法", report.rust_health.idiom_score);
+    println!();
+    println!("┌──────────────────────────────────────────────────────────────┐");
+    println!(
+        "│ Overall Score                                      {:>3}/100 │",
+        report.overall_score
+    );
+    println!(
+        "│ Project Status                               {:>10} │",
+        status
+    );
+    println!("└──────────────────────────────────────────────────────────────┘");
 
-    // 代码异味
+    println!();
+    println!("Project Summary");
+    println!("──────────────────────────────────────────────────────────────");
+    println!("Issues Found          : {}", report.code_smells.len());
+    println!("Recommendations       : {}", report.recommendations.len());
+
+    println!();
+    println!("Git Repository Analysis");
+    println!("──────────────────────────────────────────────────────────────");
+    println!("Total commits         : {}", report.git_stats.total_commits);
+    println!("Contributors          : {}", report.git_stats.total_contributors);
+    println!("First commit date     : {:?}", report.git_stats.first_commit_date);
+    println!("Last commit date      : {:?}", report.git_stats.last_commit_date);
+    println!("Top contributors      : {:?}", report.git_stats.contributors);
+    println!("Commits by month      : {:?}", report.git_stats.commits_by_month);
+
+    println!();
+    println!("Rust Code Analysis");
+    println!("──────────────────────────────────────────────────────────────");
+    println!("Total files           : {}", report.rust_metrics.total_files);
+    println!("Total lines           : {}", report.rust_metrics.total_lines);
+    println!("Structs               : {}", report.rust_metrics.struct_count);
+    println!("Enums                 : {}", report.rust_metrics.enum_count);
+    println!("Traits                : {}", report.rust_metrics.trait_count);
+    println!("Impl blocks           : {}", report.rust_metrics.impl_count);
+    println!("Functions             : {}", report.rust_metrics.fn_count);
+    println!("unwrap() calls        : {}", report.rust_metrics.unwrap_count);
+    println!("expect() calls        : {}", report.rust_metrics.expect_count);
+    println!("clone() calls         : {}", report.rust_metrics.clone_count);
+    println!("loop clone() calls    : {}", report.rust_metrics.loop_clone_count);
+    println!("collect() calls       : {}", report.rust_metrics.collect_count);
+    println!("unsafe blocks         : {}", report.rust_metrics.unsafe_count);
+    println!("Rc usage              : {}", report.rust_metrics.rc_count);
+    println!("Arc usage             : {}", report.rust_metrics.arc_count);
+    println!("RefCell usage         : {}", report.rust_metrics.refcell_count);
+    println!("Mutex usage           : {}", report.rust_metrics.mutex_count);
+
+    println!();
+    println!("Health Metrics");
+    println!("──────────────────────────────────────────────────────────────");
+    print_metric("Safety", report.rust_health.safety_score);
+    print_metric("Performance", report.rust_health.performance_score);
+    print_metric("Maintainability", report.rust_health.maintainability_score);
+    print_metric("Rust Idioms", report.rust_health.idiom_score);
+
     if !report.code_smells.is_empty() {
-        println!("\n⚠️  发现 {} 个代码异味:", report.code_smells.len());
+        println!();
+        println!("Detected Issues ({})", report.code_smells.len());
+        println!("──────────────────────────────────────────────────────────────");
+
         for smell in &report.code_smells {
-            let severity_mark = match smell.severity {
-                rustlens::metrics::Severity::Critical => "🔴🔴",
-                rustlens::metrics::Severity::High => "🔴",
-                rustlens::metrics::Severity::Medium => "🟡",
-                rustlens::metrics::Severity::Low => "🟢",
+            let icon = match smell.severity {
+                metrics::Severity::Critical => "🔥",
+                metrics::Severity::High => "❌",
+                metrics::Severity::Medium => "⚠️",
+                metrics::Severity::Low => "ℹ️",
             };
-            println!("   {} [{}] {}", severity_mark, smell.file, smell.message);
+
+            let level = match smell.severity {
+                metrics::Severity::Critical => "CRITICAL",
+                metrics::Severity::High => "HIGH",
+                metrics::Severity::Medium => "MEDIUM",
+                metrics::Severity::Low => "LOW",
+            };
+
+            println!(
+                "{} {:<8} {:<15} {}",
+                icon,
+                level,
+                smell.file,
+                smell.message
+            );
         }
     }
 
-    // 建议
     if !report.recommendations.is_empty() {
-        println!("\n💡 改进建议:");
+        println!();
+        println!("Recommendations");
+        println!("──────────────────────────────────────────────────────────────");
+
         for rec in &report.recommendations {
-            println!("   • {}", rec);
+            println!("• {}", rec);
         }
     }
 
     println!();
+    println!("──────────────────────────────────────────────────────────────");
+    println!("Analysis completed successfully");
+    println!("──────────────────────────────────────────────────────────────");
+    println!();
 }
 
-fn print_score_line(name: &str, score: u8) {
-    let filled = (score as usize / 5).min(20);
-    let bar = "█".repeat(filled) + &"░".repeat(20 - filled);
-    let color = if score >= 80 { "🟢" } else if score >= 60 { "🟡" } else { "🔴" };
-    println!("   {}: {} █{} {}/100", name, color, bar, score);
+fn print_metric(name: &str, score: u8) {
+    let filled = (score as usize / 10).min(10);
+
+    let bar =
+        "■".repeat(filled)
+            + &"□".repeat(10 - filled);
+
+    println!(
+        "{:<18} [{}] {:>3}/100",
+        name,
+        bar,
+        score
+    );
 }

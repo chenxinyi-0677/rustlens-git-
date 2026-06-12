@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RustLens Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f7fb;
+            margin:40px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 3px 10px rgba(0,0,0,.1);
+            margin-bottom:25px;
+        }
+
+        h1{
+            color:#2d3748;
+        }
+
+        .score{
+            font-size:50px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .metric{
+            margin:10px 0;
+        }
+
+        .smell{
+            color:#dc2626;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>🦀 RustLens Dashboard</h1>
+
+<div class="card">
+    <h2>Overall Health</h2>
+
+    <div class="score" id="overall"></div>
+
+    <div id="scores"></div>
+
+    <canvas id="healthChart"></canvas>
+</div>
+
+<div class="card">
+    <h2>Git Statistics</h2>
+
+    <p>Total Commits:
+        <span id="commits"></span>
+    </p>
+
+    <p>Contributors:
+        <span id="contributors"></span>
+    </p>
+
+    <canvas id="gitChart"></canvas>
+</div>
+
+<div class="card">
+    <h2>Rust Metrics</h2>
+
+    <canvas id="metricChart"></canvas>
+</div>
+
+<div class="card">
+    <h2>Code Smells</h2>
+
+    <ul id="smells"></ul>
+</div>
+
+<div class="card">
+    <h2>Recommendations</h2>
+
+    <ul id="recs"></ul>
+</div>
+
+<script>
+
+    fetch("report.json")
+        .then(r=>r.json())
+        .then(data=>{
+
+            document.getElementById("overall").innerText=
+                data.overall_score+"/100";
+
+            document.getElementById("scores").innerHTML=`
+        Safety: ${data.rust_health.safety_score}<br>
+        Performance: ${data.rust_health.performance_score}<br>
+        Maintainability: ${data.rust_health.maintainability_score}<br>
+        Rust Idioms: ${data.rust_health.idiom_score}
+    `;
+
+            document.getElementById("commits").innerText=
+                data.git_stats.total_commits;
+
+            document.getElementById("contributors").innerText=
+                data.git_stats.total_contributors;
+
+            data.code_smells.forEach(s=>{
+                let li=document.createElement("li");
+                li.className="smell";
+                li.innerText=
+                    `[${s.file}] ${s.message}`;
+                smells.appendChild(li);
+            });
+
+            data.recommendations.forEach(r=>{
+                let li=document.createElement("li");
+                li.innerText=r;
+                recs.appendChild(li);
+            });
+
+            new Chart(
+                document.getElementById("healthChart"),
+                {
+                    type:"radar",
+                    data:{
+                        labels:[
+                            "Safety",
+                            "Performance",
+                            "Maintainability",
+                            "Idioms"
+                        ],
+                        datasets:[{
+                            label:"Health",
+                            data:[
+                                data.rust_health.safety_score,
+                                data.rust_health.performance_score,
+                                data.rust_health.maintainability_score,
+                                data.rust_health.idiom_score
+                            ]
+                        }]
+                    }
+                }
+            );
+
+            new Chart(
+                document.getElementById("metricChart"),
+                {
+                    type:"bar",
+                    data:{
+                        labels:[
+                            "Struct",
+                            "Enum",
+                            "Trait",
+                            "Impl",
+                            "Function"
+                        ],
+                        datasets:[{
+                            label:"Count",
+                            data:[
+                                data.rust_metrics.struct_count,
+                                data.rust_metrics.enum_count,
+                                data.rust_metrics.trait_count,
+                                data.rust_metrics.impl_count,
+                                data.rust_metrics.fn_count
+                            ]
+                        }]
+                    }
+                }
+            );
+
+            let months=
+                Object.keys(data.git_stats.commits_by_month);
+
+            let values=
+                Object.values(data.git_stats.commits_by_month);
+
+            new Chart(
+                document.getElementById("gitChart"),
+                {
+                    type:"line",
+                    data:{
+                        labels:months,
+                        datasets:[{
+                            label:"Commits",
+                            data:values
+                        }]
+                    }
+                }
+            );
+
+        });
+
+</script>
+
+</body>
+</html>

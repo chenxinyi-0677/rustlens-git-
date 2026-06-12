@@ -1,0 +1,102 @@
+{
+  "overall_score": 42,
+  "rust_health": {
+    "safety_score": 0,
+    "performance_score": 15,
+    "maintainability_score": 90,
+    "idiom_score": 100
+  },
+  "code_smells": [
+    {
+      "severity": "High",
+      "file": "多处",
+      "line": null,
+      "message": "发现 3 次 unwrap()"
+    },
+    {
+      "severity": "Medium",
+      "file": "多处",
+      "line": null,
+      "message": "发现 1 次 expect()"
+    },
+    {
+      "severity": "High",
+      "file": "多处",
+      "line": null,
+      "message": "发现 12 个 unsafe 块"
+    },
+    {
+      "severity": "Medium",
+      "file": "多处",
+      "line": null,
+      "message": "发现 10 次 clone()"
+    },
+    {
+      "severity": "High",
+      "file": "多处",
+      "line": null,
+      "message": "循环中发现 3 次 clone()"
+    },
+    {
+      "severity": "Medium",
+      "file": "多处",
+      "line": null,
+      "message": "发现 6 次 collect()"
+    },
+    {
+      "severity": "Medium",
+      "file": "多处",
+      "line": null,
+      "message": "发现 16 次 String/format 分配"
+    }
+  ],
+  "recommendations": [
+    "⚠️ 使用 ? 运算符替代 unwrap()",
+    "💡 检查 expect() 的安全性",
+    "🔴 每个 unsafe 块应有 safety 注释",
+    "💡 尽量使用引用避免不必要的 clone",
+    "⚡ 循环中避免 clone，优先使用引用",
+    "💡 避免多余的 collect() 分配",
+    "💡 减少频繁 String 分配"
+  ],
+  "git_stats": {
+    "total_commits": 2,
+    "total_contributors": 1,
+    "first_commit_date": "2026-06-05",
+    "last_commit_date": "2026-06-05",
+    "contributors": [
+      {
+        "name": "陈馨怡",
+        "commit_count": 2,
+        "lines_added": 0,
+        "lines_deleted": 0
+      }
+    ],
+    "commits_by_month": [
+      [
+        "2026-06",
+        2
+      ]
+    ]
+  },
+  "rust_metrics": {
+    "struct_count": 11,
+    "enum_count": 1,
+    "trait_count": 0,
+    "impl_count": 2,
+    "fn_count": 21,
+    "unsafe_count": 12,
+    "unwrap_count": 3,
+    "expect_count": 1,
+    "clone_count": 10,
+    "loop_clone_count": 3,
+    "collect_count": 6,
+    "string_alloc_count": 16,
+    "rc_count": 1,
+    "arc_count": 1,
+    "refcell_count": 1,
+    "mutex_count": 1,
+    "total_files": 18,
+    "total_lines": 0
+  }
+}

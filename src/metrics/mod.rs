@@ -2,15 +2,20 @@ pub mod health;
 pub mod trend;
 
 use serde::{Serialize, Deserialize};
-
+//use crate::git::GitStats;
+//use crate::rust::RustMetrics;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HealthReport {
     pub overall_score: u8,
     pub rust_health: RustHealth,
+
     pub code_smells: Vec<CodeSmell>,
     pub recommendations: Vec<String>,
-}
 
+    // 新增
+    pub git_stats: crate::git::GitStats,
+    pub rust_metrics: crate::rust::RustMetrics,
+}
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RustHealth {
     pub safety_score: u8,

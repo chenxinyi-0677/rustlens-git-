@@ -29,3 +29,4 @@ impl RustLens {
         Ok(report)
     }
 }
+
