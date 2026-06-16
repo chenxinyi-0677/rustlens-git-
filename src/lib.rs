@@ -23,7 +23,7 @@ impl RustLens {
         let rust_stats = rust::analyzer::analyze_project(&self.repo_path)?;
 
         // 3. 综合评估
-        let report = metrics::health::generate_report(&git_stats, &rust_stats);
+        let report = metrics::health::generate_report(&git_stats, &rust_stats,&self.repo_path,);
 
         Ok(report)
     }

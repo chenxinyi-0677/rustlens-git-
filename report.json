@@ -1,73 +1,253 @@
 {
-  "overall_score": 61,
+  "overall_score": 38,
   "rust_health": {
-    "safety_score": 46,
-    "performance_score": 63,
-    "maintainability_score": 78,
-    "idiom_score": 68
+    "safety_score": 15,
+    "performance_score": 10,
+    "maintainability_score": 70,
+    "idiom_score": 80
   },
   "change_impact": {
     "hot_files": [
       {
-        "file": "dashboard.html",
-        "changes": 4,
-        "additions": 913,
-        "deletions": 158
+        "file": "Cargo.toml",
+        "changes": 1384,
+        "additions": 1968,
+        "deletions": 1603
       },
       {
-        "file": "src/metrics/health.rs",
-        "changes": 4,
-        "additions": 252,
-        "deletions": 116
+        "file": "web/package.json",
+        "changes": 1334,
+        "additions": 1398,
+        "deletions": 1358
       },
       {
-        "file": "src/metrics/mod.rs",
-        "changes": 4,
-        "additions": 13,
-        "deletions": 5
+        "file": "worker/package.json",
+        "changes": 1330,
+        "additions": 1386,
+        "deletions": 1338
       },
       {
-        "file": "src/git/analyzer.rs",
-        "changes": 3,
-        "additions": 65,
-        "deletions": 29
+        "file": "Cargo.lock",
+        "changes": 1289,
+        "additions": 28416,
+        "deletions": 9999
       },
       {
-        "file": "report.json",
-        "changes": 3,
-        "additions": 642,
-        "deletions": 527
+        "file": "docs/improvement/agent.md",
+        "changes": 211,
+        "additions": 7651,
+        "deletions": 814
       }
     ],
     "hot_modules": [
       "src",
-      "dashboard.html",
-      "report.json"
+      "third-party",
+      "web"
     ],
     "stable_modules": [
-      ".idea",
-      "tests",
-      "report.json"
+      "rustfmt.toml",
+      ".gitattributes",
+      ".buckroot"
     ],
     "module_heatmap": [
       {
         "module": "src",
-        "score": 30
+        "score": 4372
       },
       {
-        "module": "dashboard.html",
-        "score": 4
+        "module": "third-party",
+        "score": 4334
       },
       {
-        "module": "report.json",
-        "score": 3
+        "module": "web",
+        "score": 1578
+      },
+      {
+        "module": "worker",
+        "score": 1489
       },
       {
         "module": "tests",
+        "score": 1409
+      },
+      {
+        "module": "Cargo.toml",
+        "score": 1384
+      },
+      {
+        "module": "docs",
+        "score": 1300
+      },
+      {
+        "module": "Cargo.lock",
+        "score": 1289
+      },
+      {
+        "module": "jupiter",
+        "score": 401
+      },
+      {
+        "module": "libra",
+        "score": 378
+      },
+      {
+        "module": "mercury",
+        "score": 174
+      },
+      {
+        "module": "ceres",
+        "score": 94
+      },
+      {
+        "module": ".github",
+        "score": 76
+      },
+      {
+        "module": "README.md",
+        "score": 62
+      },
+      {
+        "module": "gemini",
+        "score": 53
+      },
+      {
+        "module": "sql",
+        "score": 43
+      },
+      {
+        "module": "saturn",
+        "score": 33
+      },
+      {
+        "module": "common",
+        "score": 30
+      },
+      {
+        "module": "scripts",
+        "score": 29
+      },
+      {
+        "module": "buckal.snap",
+        "score": 27
+      },
+      {
+        "module": "vault",
+        "score": 27
+      },
+      {
+        "module": "BUCK",
+        "score": 24
+      },
+      {
+        "module": ".gitignore",
+        "score": 20
+      },
+      {
+        "module": "neptune",
+        "score": 20
+      },
+      {
+        "module": "CLAUDE.md",
+        "score": 19
+      },
+      {
+        "module": "COMPATIBILITY.md",
+        "score": 18
+      },
+      {
+        "module": "toolchains",
+        "score": 16
+      },
+      {
+        "module": "AGENTS.md",
+        "score": 14
+      },
+      {
+        "module": ".devcontainer",
+        "score": 10
+      },
+      {
+        "module": "bellatrix",
+        "score": 10
+      },
+      {
+        "module": ".env.test.example",
+        "score": 9
+      },
+      {
+        "module": "template",
+        "score": 7
+      },
+      {
+        "module": "install.sh",
+        "score": 7
+      },
+      {
+        "module": "build.rs",
+        "score": 6
+      },
+      {
+        "module": ".libraignore",
+        "score": 6
+      },
+      {
+        "module": "test-repo",
+        "score": 5
+      },
+      {
+        "module": "CHANGELOG.md",
+        "score": 5
+      },
+      {
+        "module": "examples",
+        "score": 5
+      },
+      {
+        "module": ".buckconfig",
+        "score": 4
+      },
+      {
+        "module": "config.toml",
+        "score": 3
+      },
+      {
+        "module": "platforms",
         "score": 2
       },
       {
-        "module": ".idea",
+        "module": ".codex",
+        "score": 2
+      },
+      {
+        "module": "buckal.toml",
+        "score": 2
+      },
+      {
+        "module": "benches",
+        "score": 2
+      },
+      {
+        "module": "GEMINI.md",
+        "score": 2
+      },
+      {
+        "module": "PACKAGE",
+        "score": 2
+      },
+      {
+        "module": ".buckignore",
+        "score": 2
+      },
+      {
+        "module": ".buckroot",
+        "score": 2
+      },
+      {
+        "module": ".gitattributes",
+        "score": 1
+      },
+      {
+        "module": "rustfmt.toml",
         "score": 1
       }
     ]
@@ -77,49 +257,49 @@
       "severity": "High",
       "file": "多处",
       "line": null,
-      "message": "发现 8 次 unwrap()"
+      "message": "发现 6326 次 unwrap()"
     },
     {
       "severity": "Medium",
       "file": "多处",
       "line": null,
-      "message": "发现 1 次 expect()"
+      "message": "发现 3983 次 expect()"
     },
     {
       "severity": "High",
       "file": "多处",
       "line": null,
-      "message": "发现 12 个 unsafe 块"
+      "message": "发现 509 个 unsafe 块"
     },
     {
       "severity": "Medium",
       "file": "多处",
       "line": null,
-      "message": "发现 13 次 clone()"
+      "message": "发现 4075 次 clone()"
     },
     {
       "severity": "High",
       "file": "多处",
       "line": null,
-      "message": "循环中发现 3 次 clone()"
+      "message": "循环中发现 98 次 clone()"
     },
     {
       "severity": "Medium",
       "file": "多处",
       "line": null,
-      "message": "发现 13 次 collect()"
+      "message": "发现 873 次 collect()"
     },
     {
       "severity": "Medium",
       "file": "多处",
       "line": null,
-      "message": "发现 17 次 String/format 分配"
+      "message": "发现 4374 次 String/format 分配"
     }
   ],
   "trend_prediction": {
-    "current_score": 61,
-    "predicted_7_days": 75,
-    "predicted_30_days": 100,
+    "current_score": 38,
+    "predicted_7_days": 52,
+    "predicted_30_days": 98,
     "slope": 2.0,
     "risk_level": "Low"
   },
@@ -134,48 +314,498 @@
   ],
   "project_evolution": {
     "development_stage": "Rapid Development",
-    "avg_commits_per_week": 5.6,
-    "peak_month": "2026-06",
+    "avg_commits_per_week": 44.3,
+    "peak_month": "2026-05",
     "activity_trend": "Increasing"
   },
   "git_stats": {
-    "total_commits": 6,
-    "total_contributors": 1,
-    "first_commit_date": "2026-06-05",
-    "last_commit_date": "2026-06-12",
+    "total_commits": 1669,
+    "total_contributors": 70,
+    "first_commit_date": "2025-09-12",
+    "last_commit_date": "2026-06-03",
     "contributors": [
       {
+        "name": "Eli Ma",
+        "commit_count": 1413,
+        "lines_added": 199379,
+        "lines_deleted": 69904
+      },
+      {
+        "name": "Quanyi Ma",
+        "commit_count": 102,
+        "lines_added": 357868,
+        "lines_deleted": 110513
+      },
+      {
+        "name": "Jackie",
+        "commit_count": 26,
+        "lines_added": 33955,
+        "lines_deleted": 15776
+      },
+      {
+        "name": "Henry Guo",
+        "commit_count": 13,
+        "lines_added": 8177,
+        "lines_deleted": 505
+      },
+      {
+        "name": "Neon",
+        "commit_count": 12,
+        "lines_added": 150286,
+        "lines_deleted": 74080
+      },
+      {
+        "name": "Carlos",
+        "commit_count": 11,
+        "lines_added": 24224,
+        "lines_deleted": 12625
+      },
+      {
+        "name": "Anduin9527",
+        "commit_count": 8,
+        "lines_added": 45194,
+        "lines_deleted": 15942
+      },
+      {
+        "name": "jl.jiang",
+        "commit_count": 5,
+        "lines_added": 32555,
+        "lines_deleted": 17136
+      },
+      {
+        "name": "Chen-Rong-Zi",
+        "commit_count": 4,
+        "lines_added": 2001,
+        "lines_deleted": 1665
+      },
+      {
+        "name": "xingpiaoliang",
+        "commit_count": 4,
+        "lines_added": 419,
+        "lines_deleted": 115
+      },
+      {
+        "name": "Porry Chen",
+        "commit_count": 4,
+        "lines_added": 198,
+        "lines_deleted": 41
+      },
+      {
+        "name": "daju233",
+        "commit_count": 3,
+        "lines_added": 65,
+        "lines_deleted": 15
+      },
+      {
+        "name": "Onion2509",
+        "commit_count": 2,
+        "lines_added": 375,
+        "lines_deleted": 4
+      },
+      {
+        "name": "KBrynhild",
+        "commit_count": 2,
+        "lines_added": 1160,
+        "lines_deleted": 1
+      },
+      {
+        "name": "Nf_eyebrows",
+        "commit_count": 2,
+        "lines_added": 12075,
+        "lines_deleted": 538
+      },
+      {
+        "name": "bear&cat",
+        "commit_count": 2,
+        "lines_added": 4507,
+        "lines_deleted": 327
+      },
+      {
+        "name": "Jerry Zhang",
+        "commit_count": 2,
+        "lines_added": 1220,
+        "lines_deleted": 131
+      },
+      {
+        "name": "LoganZ2",
+        "commit_count": 2,
+        "lines_added": 201,
+        "lines_deleted": 58
+      },
+      {
+        "name": "Tianze",
+        "commit_count": 1,
+        "lines_added": 105,
+        "lines_deleted": 0
+      },
+      {
+        "name": "Tyooughtul",
+        "commit_count": 1,
+        "lines_added": 218,
+        "lines_deleted": 0
+      },
+      {
+        "name": "Hunter",
+        "commit_count": 1,
+        "lines_added": 145,
+        "lines_deleted": 4
+      },
+      {
+        "name": "relaxing-more",
+        "commit_count": 1,
+        "lines_added": 1089,
+        "lines_deleted": 0
+      },
+      {
+        "name": "yxrxy",
+        "commit_count": 1,
+        "lines_added": 362,
+        "lines_deleted": 14
+      },
+      {
+        "name": "LeonWang0735",
+        "commit_count": 1,
+        "lines_added": 183,
+        "lines_deleted": 10
+      },
+      {
+        "name": "hikarukimi",
+        "commit_count": 1,
+        "lines_added": 25,
+        "lines_deleted": 7
+      },
+      {
+        "name": "TOP",
+        "commit_count": 1,
+        "lines_added": 97,
+        "lines_deleted": 7
+      },
+      {
+        "name": "Boyu liu",
+        "commit_count": 1,
+        "lines_added": 453,
+        "lines_deleted": 0
+      },
+      {
+        "name": "Wan Yidong",
+        "commit_count": 1,
+        "lines_added": 543,
+        "lines_deleted": 41
+      },
+      {
+        "name": "briteny-pwn",
+        "commit_count": 1,
+        "lines_added": 374,
+        "lines_deleted": 2
+      },
+      {
+        "name": "JimenezLi",
+        "commit_count": 1,
+        "lines_added": 12,
+        "lines_deleted": 5
+      },
+      {
+        "name": "miliu2cc",
+        "commit_count": 1,
+        "lines_added": 1416,
+        "lines_deleted": 43
+      },
+      {
+        "name": "qianchencc",
+        "commit_count": 1,
+        "lines_added": 209,
+        "lines_deleted": 14
+      },
+      {
+        "name": "haopeng",
+        "commit_count": 1,
+        "lines_added": 397,
+        "lines_deleted": 25
+      },
+      {
+        "name": "LiveForLife",
+        "commit_count": 1,
+        "lines_added": 451,
+        "lines_deleted": 2
+      },
+      {
+        "name": "marshawcoco",
+        "commit_count": 1,
+        "lines_added": 1308,
+        "lines_deleted": 6
+      },
+      {
+        "name": "Lingbou",
+        "commit_count": 1,
+        "lines_added": 820,
+        "lines_deleted": 7
+      },
+      {
+        "name": "lvy010",
+        "commit_count": 1,
+        "lines_added": 625,
+        "lines_deleted": 163
+      },
+      {
+        "name": "WellDown64",
+        "commit_count": 1,
+        "lines_added": 52,
+        "lines_deleted": 15
+      },
+      {
+        "name": "goodfylink",
+        "commit_count": 1,
+        "lines_added": 521,
+        "lines_deleted": 3
+      },
+      {
+        "name": "Muzaffar",
+        "commit_count": 1,
+        "lines_added": 11576,
+        "lines_deleted": 1363
+      },
+      {
+        "name": "xwwcyber",
+        "commit_count": 1,
+        "lines_added": 215,
+        "lines_deleted": 0
+      },
+      {
+        "name": "Bubble",
+        "commit_count": 1,
+        "lines_added": 110,
+        "lines_deleted": 14
+      },
+      {
+        "name": "Haibo Yang",
+        "commit_count": 1,
+        "lines_added": 326,
+        "lines_deleted": 1
+      },
+      {
+        "name": "bugkeep",
+        "commit_count": 1,
+        "lines_added": 522,
+        "lines_deleted": 10
+      },
+      {
+        "name": "abby-ql",
+        "commit_count": 1,
+        "lines_added": 204,
+        "lines_deleted": 3
+      },
+      {
+        "name": "ckd777",
+        "commit_count": 1,
+        "lines_added": 246,
+        "lines_deleted": 20
+      },
+      {
+        "name": "dDostalker",
+        "commit_count": 1,
+        "lines_added": 327,
+        "lines_deleted": 182
+      },
+      {
+        "name": "swjnxyf",
+        "commit_count": 1,
+        "lines_added": 279,
+        "lines_deleted": 12
+      },
+      {
+        "name": "Nook",
+        "commit_count": 1,
+        "lines_added": 208,
+        "lines_deleted": 2
+      },
+      {
+        "name": "TianYi",
+        "commit_count": 1,
+        "lines_added": 182,
+        "lines_deleted": 28
+      },
+      {
+        "name": "jaliyah",
+        "commit_count": 1,
+        "lines_added": 153,
+        "lines_deleted": 13
+      },
+      {
+        "name": "chimes-of-freedom",
+        "commit_count": 1,
+        "lines_added": 788,
+        "lines_deleted": 316
+      },
+      {
+        "name": "Hzm-1",
+        "commit_count": 1,
+        "lines_added": 851,
+        "lines_deleted": 734
+      },
+      {
+        "name": "宇智波带土[忍界大战]",
+        "commit_count": 1,
+        "lines_added": 184,
+        "lines_deleted": 29
+      },
+      {
+        "name": "flyin0621",
+        "commit_count": 1,
+        "lines_added": 566,
+        "lines_deleted": 14
+      },
+      {
+        "name": "date727",
+        "commit_count": 1,
+        "lines_added": 271,
+        "lines_deleted": 0
+      },
+      {
+        "name": "Zhuoqiang Cai",
+        "commit_count": 1,
+        "lines_added": 254,
+        "lines_deleted": 6
+      },
+      {
+        "name": "WiedersehenM",
+        "commit_count": 1,
+        "lines_added": 1127,
+        "lines_deleted": 680
+      },
+      {
         "name": "陈馨怡",
-        "commit_count": 6,
-        "lines_added": 2391,
-        "lines_deleted": 989
+        "commit_count": 1,
+        "lines_added": 292,
+        "lines_deleted": 0
+      },
+      {
+        "name": "MephistophelesChen",
+        "commit_count": 1,
+        "lines_added": 295,
+        "lines_deleted": 0
+      },
+      {
+        "name": "mega",
+        "commit_count": 1,
+        "lines_added": 343,
+        "lines_deleted": 33
+      },
+      {
+        "name": "userhaptop",
+        "commit_count": 1,
+        "lines_added": 4923,
+        "lines_deleted": 127
+      },
+      {
+        "name": "Haj1M1",
+        "commit_count": 1,
+        "lines_added": 2782,
+        "lines_deleted": 14
+      },
+      {
+        "name": "Hanyu Cui",
+        "commit_count": 1,
+        "lines_added": 877,
+        "lines_deleted": 0
+      },
+      {
+        "name": "wood",
+        "commit_count": 1,
+        "lines_added": 66,
+        "lines_deleted": 35
+      },
+      {
+        "name": "benjamin.747",
+        "commit_count": 1,
+        "lines_added": 79,
+        "lines_deleted": 0
+      },
+      {
+        "name": "Tianxing Ye",
+        "commit_count": 1,
+        "lines_added": 0,
+        "lines_deleted": 1
+      },
+      {
+        "name": "jikong",
+        "commit_count": 1,
+        "lines_added": 114,
+        "lines_deleted": 0
+      },
+      {
+        "name": "flypiggy",
+        "commit_count": 1,
+        "lines_added": 71,
+        "lines_deleted": 0
+      },
+      {
+        "name": "ckdfs",
+        "commit_count": 1,
+        "lines_added": 174,
+        "lines_deleted": 0
       }
     ],
     "commits_by_month": [
       [
+        "2025-09",
+        10
+      ],
+      [
+        "2025-10",
+        14
+      ],
+      [
+        "2025-11",
+        20
+      ],
+      [
+        "2025-12",
+        13
+      ],
+      [
+        "2026-01",
+        45
+      ],
+      [
+        "2026-02",
+        46
+      ],
+      [
+        "2026-03",
+        70
+      ],
+      [
+        "2026-04",
+        18
+      ],
+      [
+        "2026-05",
+        1325
+      ],
+      [
         "2026-06",
-        6
+        108
       ]
     ]
   },
   "rust_metrics": {
-    "struct_count": 16,
-    "enum_count": 1,
-    "trait_count": 0,
-    "impl_count": 3,
-    "fn_count": 26,
-    "unsafe_count": 12,
-    "unwrap_count": 8,
-    "expect_count": 1,
-    "clone_count": 13,
-    "loop_clone_count": 3,
-    "collect_count": 13,
-    "string_alloc_count": 17,
-    "rc_count": 1,
-    "arc_count": 1,
-    "refcell_count": 1,
-    "mutex_count": 1,
-    "total_files": 20,
-    "total_lines": 1508
+    "struct_count": 1790,
+    "enum_count": 596,
+    "trait_count": 57,
+    "impl_count": 1008,
+    "fn_count": 13300,
+    "unsafe_count": 509,
+    "unwrap_count": 6326,
+    "expect_count": 3983,
+    "clone_count": 4075,
+    "loop_clone_count": 98,
+    "collect_count": 873,
+    "string_alloc_count": 4374,
+    "rc_count": 2,
+    "arc_count": 543,
+    "refcell_count": 14,
+    "mutex_count": 141,
+    "total_files": 724,
+    "total_lines": 506860
   }
 }

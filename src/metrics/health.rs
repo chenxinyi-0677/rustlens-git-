@@ -5,7 +5,7 @@ use crate::metrics::trend::TrendPrediction;
 use crate::metrics::trend::predict;
 use crate::git::evolution::{analyze_project_evolution, ProjectEvolution};
 use crate::git::change_impact::{ChangeImpact, analyze_change_impact};
-pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> HealthReport {
+pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics,repo_path: &str,) -> HealthReport {
     let mut code_smells = Vec::new();
     let mut recommendations = Vec::new();
 
@@ -107,7 +107,7 @@ pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> Heal
         current,
     ];
     let trend_prediction = predict(&score_history);
-    let project_evolution = if let Ok(repo) = git2::Repository::open(".") {
+    let project_evolution = if let Ok(repo) = git2::Repository::open(repo_path) {
         if let Ok(mut revwalk) = repo.revwalk() {
             let _ = revwalk.push_head();
 
@@ -133,8 +133,8 @@ pub fn generate_report(git_stats: &GitStats, rust_metrics: &RustMetrics) -> Heal
             activity_trend: "-".into(),
         }
     };
-    let change_impact = if let Ok(repo) = git2::Repository::open(".") {
-        analyze_change_impact(".")
+    let change_impact = if let Ok(repo) = git2::Repository::open(repo_path) {
+        analyze_change_impact(repo_path)
     } else {
         ChangeImpact {
             hot_files: vec![],
