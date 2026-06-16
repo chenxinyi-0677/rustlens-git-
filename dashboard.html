@@ -282,7 +282,7 @@
 <div class="page">
     <div class="hero">
         <h1>RustLens 完整报告</h1>
-        <p>把仓库里的 Git、Rust 代码、健康评分、异味和建议一次展示出来。</p>
+        <p>展示仓库里的 Git、Rust 代码、健康评分、异味和建议。</p>
         <div id="banner" class="banner"></div>
     </div>
 
@@ -396,7 +396,24 @@
                 <p>分析项目开发活跃度与演化趋势。</p>
             </div>
         </div>
+        <div class="section">
+            <div class="section-head">
+                <div>
+                    <h2>代码变更影响分析</h2>
+                    <p>识别项目中的热点文件与稳定模块。</p>
+                </div>
+            </div>
+            <div class="metric-grid" id="impactMetrics"></div>
 
+            <div class="card">
+                <h3>🔥 热点文件 TOP5</h3>
+                <ul id="hotFiles"></ul>
+            </div>
+            <div class="card">
+                <h3>🔥 模块热力图</h3>
+                <div id="heatmap"></div>
+            </div>
+        </div>
         <div class="metric-grid" id="evolutionMetrics"></div>
     </div>
     <div class="section">
@@ -598,6 +615,55 @@
         ]
             .map(([name, value]) => metricCard(name, value))
             .join("");
+        const heatmap = data.change_impact.module_heatmap || [];
+
+        const max = Math.max(...heatmap.map(x => x.score), 1);
+
+        document.getElementById("heatmap").innerHTML =
+            heatmap.map(m => {
+                const percent = (m.score / max) * 100;
+
+                let color = "#4ade80"; // green
+                if (percent > 70) color = "#ef4444"; // red
+                else if (percent > 40) color = "#f59e0b"; // yellow
+
+                return `
+      <div style="margin:6px 0;">
+        <span style="width:120px; display:inline-block;">
+          ${m.module}
+        </span>
+        <span style="
+          display:inline-block;
+          width:${percent}%;
+          background:${color};
+          height:10px;
+          border-radius:5px;
+        "></span>
+        <span style="margin-left:8px;">
+          ${m.score}
+        </span>
+      </div>
+    `;
+            }).join("");
+        const impact = data.change_impact || {};
+
+        document.getElementById("impactMetrics").innerHTML = [
+            ["热点模块数", (impact.hot_modules || []).length],
+            ["稳定模块数", (impact.stable_modules || []).length]
+        ]
+            .map(([name, value]) => metricCard(name, value))
+            .join("");
+
+        document.getElementById("hotFiles").innerHTML =
+            (impact.hot_files || [])
+                .map(file => `
+        <li>
+            <b>${file.file}</b><br>
+            修改次数：${file.changes}<br>
+            +${file.additions} / -${file.deletions}
+        </li>
+    `)
+                .join("");
         const rustMetrics = [
             ["Struct", rust.struct_count ?? 0],
             ["Enum", rust.enum_count ?? 0],

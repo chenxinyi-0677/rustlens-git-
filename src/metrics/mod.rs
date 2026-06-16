@@ -3,6 +3,7 @@ pub mod trend;
 
 use serde::{Deserialize, Serialize};
 use crate::metrics::trend::TrendPrediction;
+use crate::git::change_impact::ChangeImpact;
 use crate::git::evolution::ProjectEvolution;
 //use crate::git::GitStats;
 //use crate::rust::RustMetrics;
@@ -10,6 +11,7 @@ use crate::git::evolution::ProjectEvolution;
 pub struct HealthReport {
     pub overall_score: u8,
     pub rust_health: RustHealth,
+    pub change_impact: ChangeImpact,
 
     pub code_smells: Vec<CodeSmell>,
     pub trend_prediction: TrendPrediction,

@@ -12,8 +12,11 @@ pub fn render_overview(f: &mut Frame, area: Rect, report: &HealthReport) {
         .constraints(
             [
                 ratatui::layout::Constraint::Length(3),
+
                 ratatui::layout::Constraint::Length(3),
+
                 ratatui::layout::Constraint::Min(0),
+
             ]
             .as_ref(),
         )

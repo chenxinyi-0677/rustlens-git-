@@ -9,14 +9,17 @@ pub fn to_csv(report: &HealthReport) -> Result<String> {
     wtr.write_record(&["安全性评分", &report.rust_health.safety_score.to_string()])?;
     wtr.write_record(&[
         "性能评分",
+        
         &report.rust_health.performance_score.to_string(),
     ])?;
     wtr.write_record(&[
         "可维护性评分",
+        
         &report.rust_health.maintainability_score.to_string(),
     ])?;
     wtr.write_record(&[
         "Rust惯用法评分",
+        
         &report.rust_health.idiom_score.to_string(),
     ])?;
 

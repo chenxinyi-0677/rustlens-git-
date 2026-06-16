@@ -71,6 +71,7 @@ pub fn analyze_file(file_path: &Path) -> Result<RustMetrics> {
 // 简单字符串匹配，检测循环中的 clone
 fn detect_loop_clones(content: &str) -> usize {
     let mut count = 0;
+    
     for line in content.lines() {
         if line.contains("for") && line.contains(".clone(") {
             count += 1;

@@ -23,11 +23,13 @@ pub fn analyze_project_evolution(commits: &[git2::Commit]) -> ProjectEvolution {
     let mut month_map: BTreeMap<String, usize> = BTreeMap::new();
 
     let mut first_time = i64::MAX;
+    
     let mut last_time = i64::MIN;
 
     for commit in commits {
         let ts = commit.time().seconds();
         first_time = first_time.min(ts);
+        
         last_time = last_time.max(ts);
 
         let dt = NaiveDateTime::from_timestamp_opt(ts, 0).unwrap();
@@ -43,8 +45,10 @@ pub fn analyze_project_evolution(commits: &[git2::Commit]) -> ProjectEvolution {
     // 判断开发阶段
     let development_stage = if avg_per_week > 5.0 {
         "Rapid Development"
+        
     } else if avg_per_week > 1.0 {
         "Active"
+        
     } else {
         "Maintenance"
     }.to_string();
@@ -62,8 +66,10 @@ pub fn analyze_project_evolution(commits: &[git2::Commit]) -> ProjectEvolution {
 
     let activity_trend = if second_half_sum > first_half_sum {
         "Increasing"
+        
     } else if second_half_sum < first_half_sum {
         "Decreasing"
+        
     } else {
         "Stable"
     }.to_string();

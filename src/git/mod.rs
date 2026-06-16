@@ -1,5 +1,6 @@
 pub mod analyzer;
 pub mod evolution;
+pub mod change_impact;
 
 use serde::{Deserialize, Serialize};
 

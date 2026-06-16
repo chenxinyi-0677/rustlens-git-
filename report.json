@@ -1,17 +1,83 @@
 {
-  "overall_score": 64,
+  "overall_score": 61,
   "rust_health": {
-    "safety_score": 49,
-    "performance_score": 71,
+    "safety_score": 46,
+    "performance_score": 63,
     "maintainability_score": 78,
-    "idiom_score": 69
+    "idiom_score": 68
+  },
+  "change_impact": {
+    "hot_files": [
+      {
+        "file": "dashboard.html",
+        "changes": 4,
+        "additions": 913,
+        "deletions": 158
+      },
+      {
+        "file": "src/metrics/health.rs",
+        "changes": 4,
+        "additions": 252,
+        "deletions": 116
+      },
+      {
+        "file": "src/metrics/mod.rs",
+        "changes": 4,
+        "additions": 13,
+        "deletions": 5
+      },
+      {
+        "file": "src/git/analyzer.rs",
+        "changes": 3,
+        "additions": 65,
+        "deletions": 29
+      },
+      {
+        "file": "report.json",
+        "changes": 3,
+        "additions": 642,
+        "deletions": 527
+      }
+    ],
+    "hot_modules": [
+      "src",
+      "dashboard.html",
+      "report.json"
+    ],
+    "stable_modules": [
+      ".idea",
+      "tests",
+      "report.json"
+    ],
+    "module_heatmap": [
+      {
+        "module": "src",
+        "score": 30
+      },
+      {
+        "module": "dashboard.html",
+        "score": 4
+      },
+      {
+        "module": "report.json",
+        "score": 3
+      },
+      {
+        "module": "tests",
+        "score": 2
+      },
+      {
+        "module": ".idea",
+        "score": 1
+      }
+    ]
   },
   "code_smells": [
     {
       "severity": "High",
       "file": "多处",
       "line": null,
-      "message": "发现 5 次 unwrap()"
+      "message": "发现 8 次 unwrap()"
     },
     {
       "severity": "Medium",
@@ -29,7 +95,7 @@
       "severity": "Medium",
       "file": "多处",
       "line": null,
-      "message": "发现 9 次 clone()"
+      "message": "发现 13 次 clone()"
     },
     {
       "severity": "High",
@@ -41,7 +107,7 @@
       "severity": "Medium",
       "file": "多处",
       "line": null,
-      "message": "发现 7 次 collect()"
+      "message": "发现 13 次 collect()"
     },
     {
       "severity": "Medium",
@@ -51,8 +117,8 @@
     }
   ],
   "trend_prediction": {
-    "current_score": 64,
-    "predicted_7_days": 78,
+    "current_score": 61,
+    "predicted_7_days": 75,
     "predicted_30_days": 100,
     "slope": 2.0,
     "risk_level": "Low"
@@ -67,49 +133,49 @@
     "💡 减少频繁 String 分配"
   ],
   "project_evolution": {
-    "development_stage": "Active",
-    "avg_commits_per_week": 4.7,
+    "development_stage": "Rapid Development",
+    "avg_commits_per_week": 5.6,
     "peak_month": "2026-06",
     "activity_trend": "Increasing"
   },
   "git_stats": {
-    "total_commits": 5,
+    "total_commits": 6,
     "total_contributors": 1,
     "first_commit_date": "2026-06-05",
     "last_commit_date": "2026-06-12",
     "contributors": [
       {
         "name": "陈馨怡",
-        "commit_count": 5,
-        "lines_added": 2217,
-        "lines_deleted": 495
+        "commit_count": 6,
+        "lines_added": 2391,
+        "lines_deleted": 989
       }
     ],
     "commits_by_month": [
       [
         "2026-06",
-        5
+        6
       ]
     ]
   },
   "rust_metrics": {
-    "struct_count": 13,
+    "struct_count": 16,
     "enum_count": 1,
     "trait_count": 0,
     "impl_count": 3,
-    "fn_count": 25,
+    "fn_count": 26,
     "unsafe_count": 12,
-    "unwrap_count": 5,
+    "unwrap_count": 8,
     "expect_count": 1,
-    "clone_count": 9,
+    "clone_count": 13,
     "loop_clone_count": 3,
-    "collect_count": 7,
+    "collect_count": 13,
     "string_alloc_count": 17,
     "rc_count": 1,
     "arc_count": 1,
     "refcell_count": 1,
     "mutex_count": 1,
-    "total_files": 19,
-    "total_lines": 1304
+    "total_files": 20,
+    "total_lines": 1508
   }
 }
