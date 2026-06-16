@@ -34,7 +34,7 @@ Git（用于仓库分析）
 方式一：从源码构建
 bash
 # 克隆仓库
-git clone https://github.com/yourusername/rustlens.git
+git clone https://github.com/chenxinyi-0677/rustlens-git-.git
 cd rustlens
 
 # 构建 Release 版本
