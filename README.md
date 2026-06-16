@@ -112,32 +112,6 @@ q：退出 TUI
 5. Web Dashboard
 运行 rustlens . 会在当前目录自动生成 report.json 文件，用浏览器打开 dashboard.html 即可查看可视化报告。
 
-🏗️ 项目结构
-text
-rustlens/
-├── Cargo.toml                    # 项目配置
-├── dashboard.html                # Web Dashboard
-├── src/
-│   ├── main.rs                   # CLI 入口
-│   ├── lib.rs                    # 库入口
-│   ├── git/                      # Git 分析模块
-│   │   ├── analyzer.rs           # 仓库分析
-│   │   ├── evolution.rs          # 演化趋势
-│   │   └── change_impact.rs      # 变更影响
-│   ├── rust/                     # Rust 分析模块
-│   │   ├── mod.rs                # 数据结构
-│   │   └── analyzer.rs           # AST 解析 + 模式匹配
-│   ├── metrics/                  # 健康评分模块
-│   │   ├── mod.rs                # 报告数据结构
-│   │   ├── health.rs             # 评分算法
-│   │   └── trend.rs              # 趋势预测
-│   ├── report/                   # 报告导出
-│   │   └── exporter.rs           # CSV 导出
-│   └── ui/                       # TUI 界面
-│       ├── mod.rs                # 主循环
-│       ├── app.rs                # 状态管理
-│       └── widgets.rs            # 组件渲染
-└── report.json                   # 运行时生成的报告
 🧮 评分算法
 四个维度评分
 维度	权重	扣分项	加分项
